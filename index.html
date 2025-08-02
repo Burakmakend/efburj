@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Burç Haritası ve Kişilik Analizi</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Arka plan yıldızları -->
+    <div class="stars-background">
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+    </div>
+    
+    <!-- Üst kısımda gezegen sembolleri -->
+    <div class="floating-symbols">
+        <div class="symbol planet-symbol">☉</div>
+        <div class="symbol planet-symbol">☽</div>
+        <div class="symbol planet-symbol">☿</div>
+        <div class="symbol planet-symbol">♀</div>
+        <div class="symbol planet-symbol">♂</div>
+        <div class="symbol planet-symbol">♃</div>
+        <div class="symbol planet-symbol">♄</div>
+        <div class="symbol zodiac-symbol">♈</div>
+        <div class="symbol zodiac-symbol">♉</div>
+        <div class="symbol zodiac-symbol">♊</div>
+        <div class="symbol zodiac-symbol">♋</div>
+        <div class="symbol zodiac-symbol">♌</div>
+    </div>
+    
+    <div class="container">
+        <!-- Interaktif Evren Bölümü -->
+        <div class="universe-section">
+            <div class="universe-container">
+                <div class="planet-gallery">
+                    <div class="planet-gallery-inner">
+                        <!-- İlk set -->
+                        <div class="planet-item" data-planet="sun">
+                            <div class="planet sun">☉</div>
+                            <div class="planet-name">Güneş</div>
+                            <div class="planet-info">Yaşam enerjisi ve ego</div>
+                        </div>
+                        <div class="planet-item" data-planet="moon">
+                            <div class="planet moon">☽</div>
+                            <div class="planet-name">Ay</div>
+                            <div class="planet-info">Duygular ve iç dünya</div>
+                        </div>
+                        <div class="planet-item" data-planet="mercury">
+                            <div class="planet mercury">☿</div>
+                            <div class="planet-name">Merkür</div>
+                            <div class="planet-info">İletişim ve düşünce</div>
+                        </div>
+                        <div class="planet-item" data-planet="venus">
+                            <div class="planet venus">♀</div>
+                            <div class="planet-name">Venüs</div>
+                            <div class="planet-info">Aşk ve güzellik</div>
+                        </div>
+                        <div class="planet-item" data-planet="mars">
+                            <div class="planet mars">♂</div>
+                            <div class="planet-name">Mars</div>
+                            <div class="planet-info">Enerji ve tutku</div>
+                        </div>
+                        <div class="planet-item" data-planet="jupiter">
+                            <div class="planet jupiter">♃</div>
+                            <div class="planet-name">Jüpiter</div>
+                            <div class="planet-info">Şans ve genişleme</div>
+                        </div>
+                        <div class="planet-item" data-planet="saturn">
+                            <div class="planet saturn">♄</div>
+                            <div class="planet-name">Satürn</div>
+                            <div class="planet-info">Disiplin ve sorumluluk</div>
+                        </div>
+                        <!-- İkinci set (süreklilik için) -->
+                        <div class="planet-item" data-planet="sun">
+                            <div class="planet sun">☉</div>
+                            <div class="planet-name">Güneş</div>
+                            <div class="planet-info">Yaşam enerjisi ve ego</div>
+                        </div>
+                        <div class="planet-item" data-planet="moon">
+                            <div class="planet moon">☽</div>
+                            <div class="planet-name">Ay</div>
+                            <div class="planet-info">Duygular ve iç dünya</div>
+                        </div>
+                        <div class="planet-item" data-planet="mercury">
+                            <div class="planet mercury">☿</div>
+                            <div class="planet-name">Merkür</div>
+                            <div class="planet-info">İletişim ve düşünce</div>
+                        </div>
+                        <div class="planet-item" data-planet="venus">
+                            <div class="planet venus">♀</div>
+                            <div class="planet-name">Venüs</div>
+                            <div class="planet-info">Aşk ve güzellik</div>
+                        </div>
+                        <div class="planet-item" data-planet="mars">
+                            <div class="planet mars">♂</div>
+                            <div class="planet-name">Mars</div>
+                            <div class="planet-info">Enerji ve tutku</div>
+                        </div>
+                        <div class="planet-item" data-planet="jupiter">
+                            <div class="planet jupiter">♃</div>
+                            <div class="planet-name">Jüpiter</div>
+                            <div class="planet-info">Şans ve genişleme</div>
+                        </div>
+                        <div class="planet-item" data-planet="saturn">
+                            <div class="planet saturn">♄</div>
+                            <div class="planet-name">Satürn</div>
+                            <div class="planet-info">Disiplin ve sorumluluk</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="scroll-indicator">
+                    <span>← Kaydırarak gezegenleri keşfedin →</span>
+                </div>
+            </div>
+        </div>
+        
+        <header>
+            <h1>Burç Haritası ve Kişilik Analizi</h1>
+            <p>Doğum bilgilerinizi girerek burç haritanızı oluşturun ve kişilik analizinizi alın</p>
+        </header>
+
+        <main>
+            <section class="form-section">
+                <form id="birthDataForm">
+                    <div class="form-group">
+                        <label for="name">Adınız:</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="birthdate">Doğum Tarihi:</label>
+                        <input type="date" id="birthdate" name="birthdate" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="birthtime">Doğum Saati:</label>
+                        <input type="time" id="birthtime" name="birthtime" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="birthplace">Doğum Yeri:</label>
+                        <input type="text" id="birthplace" name="birthplace" required>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">Burç Haritamı Oluştur</button>
+                </form>
+            </section>
+
+            <section class="result-section" id="resultSection">
+                <div class="loader" id="loader">
+                    <div class="spinner"></div>
+                    <p>Burç haritanız oluşturuluyor...</p>
+                </div>
+                
+                <div class="chart-container" id="chartContainer">
+                    <div class="chart-image">
+                        <div class="zodiac-wheel" id="zodiacWheel">
+                            <!-- Burç çemberi burada oluşturulacak -->
+                        </div>
+                    </div>
+                    
+                    <div class="chart-info">
+                        <h2>Burç Haritası Bilgileri</h2>
+                        <div id="chartInfo">
+                            <!-- Burç haritası bilgileri burada gösterilecek -->
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="house-analysis" id="houseAnalysis">
+                    <h2>Astrolojik Evler Analizi</h2>
+                    <div id="houseContent">
+                        <!-- Ev analizi burada gösterilecek -->
+                    </div>
+                </div>
+                
+                <div class="personality-analysis" id="personalityAnalysis">
+                    <h2>Kişilik Analizi</h2>
+                    <div id="analysisContent">
+                        <!-- Kişilik analizi burada gösterilecek -->
+                    </div>
+                </div>
+                
+                <div class="monthly-predictions" id="monthlyPredictions">
+                    <h2>🌙 Aylık Burç Yorumları</h2>
+                    <div class="prediction-header">
+                        <p class="prediction-subtitle">Gelecek ayın sana neler getireceğini keşfet!</p>
+                        <div class="month-selector">
+                            <button id="currentMonth" class="month-btn active">Bu Ay</button>
+                            <button id="nextMonth" class="month-btn">Gelecek Ay</button>
+                            <button id="futureMonth" class="month-btn">2 Ay Sonra</button>
+                        </div>
+                    </div>
+                    <div id="predictionContent" class="prediction-content">
+                        <!-- Aylık yorumlar burada gösterilecek -->
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>© 2023 Burç Haritası ve Kişilik Analizi | Gemini AI ile güçlendirilmiştir</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
